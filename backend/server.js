@@ -14,6 +14,7 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const { startTaskReminder } = require("./jobs/taskReminder");
 
 const app = express();
+app.set("trust proxy", 1);
 
 const allowedOrigin =
   process.env.FRONTEND_URL || "http://localhost:5173";

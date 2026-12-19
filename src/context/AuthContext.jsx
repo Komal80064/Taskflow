@@ -1,13 +1,10 @@
-import {
-  createContext,
-  useContext,
-  useState,
-} from "react";
+import { createContext, useContext, useState } from "react";
 
 import {
   login as loginApi,
   signup as signupApi,
   logout as logoutApi,
+  demoLogin as demoLoginApi,
 } from "../services/authService";
 
 const AuthContext = createContext();
@@ -16,9 +13,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem("taskflow_user");
 
-    return savedUser
-      ? JSON.parse(savedUser)
-      : null;
+    return savedUser ? JSON.parse(savedUser) : null;
   });
 
   const [loading, setLoading] = useState(false);
@@ -29,10 +24,7 @@ export const AuthProvider = ({ children }) => {
       password,
     });
 
-    localStorage.setItem(
-      "taskflow_user",
-      JSON.stringify(data.user)
-    );
+    localStorage.setItem("taskflow_user", JSON.stringify(data.user));
 
     setUser(data.user);
 
@@ -47,11 +39,17 @@ export const AuthProvider = ({ children }) => {
     });
 
     // User is automatically logged in after signup
-    localStorage.setItem(
-      "taskflow_user",
-      JSON.stringify(data.user)
-    );
+    localStorage.setItem("taskflow_user", JSON.stringify(data.user));
 
+    setUser(data.user);
+
+    return data;
+  };
+
+  const demoLogin = async () => {
+    const data = await demoLoginApi();
+
+    localStorage.setItem("taskflow_user", JSON.stringify(data.user));
     setUser(data.user);
 
     return data;
@@ -72,6 +70,7 @@ export const AuthProvider = ({ children }) => {
         user,
         login,
         signup,
+        demoLogin,
         logout,
         loading,
         isAuthenticated: !!user,
@@ -85,4 +84,3 @@ export const AuthProvider = ({ children }) => {
 export const useAuth = () => {
   return useContext(AuthContext);
 };
-

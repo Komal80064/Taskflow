@@ -23,3 +23,8 @@ export const logout = async () => {
 
   return response.data;
 };
+
+export const demoLogin = async () => {
+  const res = await api.post("/auth/demo");
+  return res.data; // { message, user }
+};

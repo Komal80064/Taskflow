@@ -1,14 +1,9 @@
-console.log("🔥 PUSH CONTROLLER FILE LOADED");
-console.log("🔥 FILE:", __filename);
-
 const PushSubscription = require("../models/pushSubscription");
 
 // Save push subscription
 const savePushSubscription = async (req, res) => {
   try {
     const { userId, endpoint, keys } = req.body;
-
-    console.log("📥 Saving push subscription for user:", userId);
 
     if (!userId || !endpoint || !keys?.p256dh || !keys?.auth) {
       return res.status(400).json({
@@ -22,7 +17,6 @@ const savePushSubscription = async (req, res) => {
     });
 
     if (existingSubscription) {
-      console.log("⚠️ Push subscription already exists");
 
       return res.status(200).json({
         message: "Push subscription already exists",
@@ -38,8 +32,6 @@ const savePushSubscription = async (req, res) => {
         auth: keys.auth,
       },
     });
-
-    console.log("✅ Push subscription saved:", subscription._id);
 
     return res.status(201).json({
       message: "Push subscription saved successfully",
@@ -60,8 +52,6 @@ const deletePushSubscription = async (req, res) => {
   try {
     const { userId, endpoint } = req.body;
 
-    console.log("🗑️ Deleting push subscription for user:", userId);
-
     if (!userId || !endpoint) {
       return res.status(400).json({
         message: "userId and endpoint are required",
@@ -79,8 +69,6 @@ const deletePushSubscription = async (req, res) => {
         message: "Push subscription not found",
       });
     }
-
-    console.log("✅ Push subscription deleted");
 
     return res.status(200).json({
       message: "Push subscription deleted successfully",
@@ -100,5 +88,3 @@ module.exports = {
   savePushSubscription,
   deletePushSubscription,
 };
-
-console.log("🔥 EXPORTS:", module.exports);
